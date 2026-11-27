@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LedgerLive | Sign In</title>
+  <link rel="stylesheet" href="css/login.css" />
+</head>
+<body>
+  <div class="app-container">
+    <main class="login-card">
+      <div class="brand-mark">LL</div>
+      <h1 class="app-title">LedgerLive</h1>
+      <p class="subtitle">Inventory &amp; Sales Management System</p>
+
+      <form id="loginForm" novalidate>
+        <div id="loginError" class="error-msg" role="alert"></div>
+
+        <label for="username">Username</label>
+        <input type="text" id="username" placeholder="Enter username" autocomplete="username" required />
+
+        <label for="password">Password</label>
+        <input type="password" id="password" placeholder="Enter password" autocomplete="current-password" required />
+
+        <button type="submit" class="btn-login">Sign In</button>
+      </form>
+
+      <button type="button" id="demoLoginBtn" class="btn-demo">One-Click Demo Sign In</button>
+
+      <div class="demo-hint">
+        Default demo credentials: <strong>admin</strong> / <strong>ledger123</strong>
+      </div>
+
+      <a href="index.html" class="back-link">← Back to LedgerLive Home</a>
+    </main>
+  </div>
+
+  <script src="js/store.js"></script>
+  <script>
+    const loginForm = document.getElementById('loginForm');
+    const loginError = document.getElementById('loginError');
+    const usernameInput = document.getElementById('username');
+    const passwordInput = document.getElementById('password');
+    const demoBtn = document.getElementById('demoLoginBtn');
+
+    function showError(msg) {
+      loginError.textContent = msg;
+      loginError.classList.add('visible');
+    }
+
+    loginForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      loginError.classList.remove('visible');
+
+      const username = usernameInput.value.trim();
+      const password = passwordInput.value;
+
+      if (!username || !password) {
+        showError('Please enter both username and password.');
+        return;
+      }
+
+      const session = window.LedgerStore.login(username, password);
+      if (!session) {
+        showError('Invalid username or password. Use demo credentials or update them in Settings.');
+        return;
+      }
+
+      window.location.href = 'dashboard.html';
+    });
+
+    demoBtn.addEventListener('click', function () {
+      const settings = window.LedgerStore.getSettings();
+      usernameInput.value = settings.username;
+      passwordInput.value = settings.password;
+      window.LedgerStore.login(settings.username, settings.password);
+      window.location.href = 'dashboard.html';
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LedgerLive | Sales Entry</title>
+  <link rel="stylesheet" href="css/styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <button id="sidebarToggle" class="sidebar-toggle" type="button" aria-label="Toggle Navigation">☰</button>
+
+  <div class="app-wrapper">
+    <aside id="sidebar" class="sidebar"></aside>
+
+    <main class="main-content">
+      <header class="page-header">
+        <div>
+          <h1>Sales Entry</h1>
+          <p class="page-subtitle">Record customer orders with live discount, tax, profit calculation, and automatic stock deduction</p>
+        </div>
+        <div class="header-actions">
+          <a href="dashboard.html" class="btn btn-secondary">← Back to Dashboard</a>
+        </div>
+      </header>
+
+      <div class="grid-2">
+        <!-- Sale Form -->
+        <section class="panel">
+          <div class="panel-header">
+            <h2 class="panel-title">New Sale Transaction</h2>
+            <span id="availableStockBadge" class="badge badge-info">Select a product</span>
+          </div>
+
+          <form id="salesEntryForm" style="display: grid; gap: 0.9rem;">
+            <div class="form-group">
+              <label for="saleProduct">Product</label>
+              <select id="saleProduct" required></select>
+            </div>
+
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="saleQuantity">Quantity</label>
+                <input type="number" id="saleQuantity" min="1" value="1" required />
+              </div>
+              <div class="form-group">
+                <label for="saleUnitPrice">Unit Price</label>
+                <input type="number" id="saleUnitPrice" min="0.01" step="0.01" required />
+              </div>
+            </div>
+
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="saleDiscount">Discount (%)</label>
+                <input type="number" id="saleDiscount" min="0" max="100" step="0.1" value="0" />
+              </div>
+              <div class="form-group">
+                <label for="saleTax">Tax / GST (%)</label>
+                <input type="number" id="saleTax" min="0" max="100" step="0.1" value="18" />
+              </div>
+            </div>
+
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="saleCustomer">Customer Name</label>
+                <input type="text" id="saleCustomer" placeholder="Walk-in Customer" />
+              </div>
+              <div class="form-group">
+                <label for="salePayment">Payment Method</label>
+                <select id="salePayment">
+                  <option value="UPI">UPI</option>
+                  <option value="Cash">Cash</option>
+                  <option value="Card">Card</option>
+                  <option value="Bank Transfer">Bank Transfer</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="saleDate">Sale Date</label>
+              <input type="date" id="saleDate" required />
+            </div>
+
+            <div class="summary-box" aria-live="polite">
+              <div class="summary-row"><span>Subtotal</span><strong id="previewSubtotal">₹0</strong></div>
+              <div class="summary-row"><span>Discount</span><strong id="previewDiscount">-₹0</strong></div>
+              <div class="summary-row"><span>Tax</span><strong id="previewTax">+₹0</strong></div>
+              <div class="summary-row"><span>Estimated Profit</span><strong id="previewProfit">₹0</strong></div>
+              <div class="summary-row total"><span>Grand Total</span><span id="previewTotal">₹0</span></div>
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="padding: 0.8rem;">Complete Sale &amp; Update Stock</button>
+          </form>
+        </section>
+
+        <!-- Live Sales Stats + Chart -->
+        <section class="panel">
+          <div class="panel-header">
+            <h2 class="panel-title">Sales Snapshot</h2>
+          </div>
+
+          <div class="kpi-grid" style="grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); margin-bottom: 1.25rem;">
+            <div class="kpi-card">
+              <div class="kpi-label">Today's Sales</div>
+              <div class="kpi-value" id="salesTodayVal">₹0</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Today's Profit</div>
+              <div class="kpi-value" id="profitTodayVal">₹0</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Inventory Value</div>
+              <div class="kpi-value" id="inventoryVal">₹0</div>
+            </div>
+          </div>
+
+          <div class="chart-container" style="height: 270px;">
+            <canvas id="salesEntryChart"></canvas>
+          </div>
+        </section>
+      </div>
+
+      <!-- Recent Transactions -->
+      <section class="panel">
+        <div class="panel-header">
+          <h2 class="panel-title">Sales History</h2>
+          <a href="reports.html" class="btn btn-secondary btn-sm">Export in Reports →</a>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Customer</th>
+                <th>Product</th>
+                <th>Qty</th>
+                <th>Discount</th>
+                <th>Tax</th>
+                <th>Total</th>
+                <th>Profit</th>
+                <th>Payment</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="salesHistoryBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="js/store.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/sales-entry.js"></script>
+</body>
+</html>

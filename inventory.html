@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LedgerLive | Inventory Management</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <button id="sidebarToggle" class="sidebar-toggle" type="button" aria-label="Toggle Navigation">☰</button>
+
+  <div class="app-wrapper">
+    <aside id="sidebar" class="sidebar"></aside>
+
+    <main class="main-content">
+      <header class="page-header">
+        <div>
+          <h1>Inventory Management</h1>
+          <p class="page-subtitle">Add products, restock units, monitor low-stock alerts, and track sold quantities</p>
+        </div>
+        <div class="header-actions">
+          <a href="sales-entry.html" class="btn btn-primary">+ Record Sale</a>
+          <a href="dashboard.html" class="btn btn-secondary">← Dashboard</a>
+        </div>
+      </header>
+
+      <!-- Add / Edit Product -->
+      <section class="panel">
+        <div class="panel-header">
+          <h2 class="panel-title" id="inventoryFormTitle">Add New Inventory Item</h2>
+          <button type="button" id="cancelEditBtn" class="btn btn-secondary btn-sm" style="display: none;">Cancel Edit</button>
+        </div>
+        <form id="inventoryForm" class="form-grid">
+          <input type="hidden" id="editProductId" />
+          <div class="form-group">
+            <label for="itemName">Item Name</label>
+            <input type="text" id="itemName" placeholder="e.g. Thermal Scanner" required />
+          </div>
+          <div class="form-group">
+            <label for="itemSku">SKU</label>
+            <input type="text" id="itemSku" placeholder="Auto-generated if blank" />
+          </div>
+          <div class="form-group">
+            <label for="itemCategory">Category</label>
+            <input type="text" id="itemCategory" placeholder="e.g. Hardware" required />
+          </div>
+          <div class="form-group">
+            <label for="itemQuantity">Quantity</label>
+            <input type="number" id="itemQuantity" min="0" placeholder="0" required />
+          </div>
+          <div class="form-group">
+            <label for="itemCost">Cost Price</label>
+            <input type="number" id="itemCost" min="0" step="0.01" placeholder="Optional (70% default)" />
+          </div>
+          <div class="form-group">
+            <label for="itemPrice">Selling Price</label>
+            <input type="number" id="itemPrice" min="0.01" step="0.01" placeholder="0.00" required />
+          </div>
+          <div>
+            <button type="submit" id="saveItemBtn" class="btn btn-primary" style="width: 100%;">Add Item</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Inventory Table -->
+      <section class="panel">
+        <div class="panel-header">
+          <h2 class="panel-title">Current Stock</h2>
+          <div style="display: flex; gap: 0.6rem; flex-wrap: wrap;">
+            <input type="search" id="searchInput" placeholder="Search name or SKU..." style="width: 210px;" />
+            <select id="stockFilter" style="width: 160px;">
+              <option value="all">All Stock</option>
+              <option value="in">In Stock</option>
+              <option value="low">Low Stock</option>
+              <option value="out">Out of Stock</option>
+            </select>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>SKU</th>
+                <th>Item</th>
+                <th>Category</th>
+                <th>In Stock</th>
+                <th>Cost</th>
+                <th>Price</th>
+                <th>Stock Value</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="inventoryTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Products Sold Summary -->
+      <section class="panel">
+        <div class="panel-header">
+          <h2 class="panel-title">Products Sold Summary</h2>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>SKU</th>
+                <th>Item</th>
+                <th>Units Sold</th>
+                <th>Units Remaining</th>
+                <th>Unit Price</th>
+              </tr>
+            </thead>
+            <tbody id="productsSoldBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="js/store.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/inventory.js"></script>
+</body>
+</html>

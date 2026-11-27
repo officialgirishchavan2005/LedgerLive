@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LedgerLive | Inventory &amp; Sales Management</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="css/landing.css" />
+</head>
+<body class="bg-slate-50 text-slate-900 font-sans antialiased">
+
+  <!-- Navigation -->
+  <header class="sticky top-0 bg-white/95 backdrop-blur border-b border-slate-200 z-50">
+    <div class="max-w-7xl mx-auto flex items-center justify-between px-4 sm:px-6 py-3.5">
+      <a href="index.html" class="flex items-center gap-2.5">
+        <span class="w-9 h-9 rounded-lg bg-gradient-to-br from-blue-600 to-emerald-500 text-white font-extrabold grid place-items-center text-sm">LL</span>
+        <span class="text-xl font-bold text-slate-900 tracking-tight">LedgerLive</span>
+      </a>
+
+      <nav class="hidden md:flex items-center space-x-7 text-sm font-medium">
+        <a href="#sales" class="text-slate-600 hover:text-blue-600 transition">Sales Entry</a>
+        <a href="#export" class="text-slate-600 hover:text-blue-600 transition">Reports</a>
+        <a href="#dashboard" class="text-slate-600 hover:text-blue-600 transition">Dashboard</a>
+        <a href="inventory.html" class="text-slate-600 hover:text-blue-600 transition">Inventory</a>
+        <a href="login.html" class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition font-semibold">Sign In</a>
+      </nav>
+
+      <div class="md:hidden">
+        <button id="menu-btn" type="button" aria-label="Toggle Menu" class="text-slate-700 p-2 rounded-lg hover:bg-slate-100 focus:outline-none">
+          ☰
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Nav -->
+    <div id="mobile-menu" class="md:hidden hidden px-4 pb-4 space-y-2 border-t border-slate-100 bg-white">
+      <a href="#sales" class="block py-2 text-slate-700 hover:text-blue-600">Sales Entry</a>
+      <a href="#export" class="block py-2 text-slate-700 hover:text-blue-600">Reports</a>
+      <a href="#dashboard" class="block py-2 text-slate-700 hover:text-blue-600">Dashboard</a>
+      <a href="inventory.html" class="block py-2 text-slate-700 hover:text-blue-600">Inventory</a>
+      <a href="login.html" class="block py-2 text-blue-600 font-semibold">Sign In</a>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero-bg text-center py-20 px-4 border-b border-slate-200/70">
+    <div class="max-w-3xl mx-auto">
+      <span class="inline-block px-3.5 py-1 rounded-full bg-blue-100 text-blue-700 text-xs font-bold uppercase tracking-wider mb-4">
+        Real-Time Inventory &amp; POS Ledger
+      </span>
+      <h1 class="text-4xl md:text-5xl font-extrabold text-slate-900 mb-5 leading-tight">
+        Smarter Inventory &amp; Sales Management Starts Here
+      </h1>
+      <p class="text-lg text-slate-600 max-w-2xl mx-auto mb-8">
+        LedgerLive helps small businesses track sales with tax &amp; discount auto-calculation, manage live stock levels, analyze monthly profits, and export Excel-ready reports.
+      </p>
+      <div class="flex flex-wrap justify-center gap-3.5">
+        <a href="sales-entry.html" class="bg-blue-600 text-white px-6 py-3 rounded-xl font-semibold hover:bg-blue-700 button-hover">
+          Open Sales Entry
+        </a>
+        <a href="dashboard.html" class="bg-emerald-600 text-white px-6 py-3 rounded-xl font-semibold hover:bg-emerald-700 button-hover">
+          Launch Dashboard
+        </a>
+        <a href="inventory.html" class="bg-white text-slate-800 border border-slate-300 px-6 py-3 rounded-xl font-semibold hover:bg-slate-50 transition">
+          Manage Inventory
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section class="py-16 bg-white px-6" id="features">
+    <div class="max-w-6xl mx-auto">
+      <h2 class="text-3xl font-bold text-center text-slate-900 mb-3">Everything You Need to Run Daily Operations</h2>
+      <p class="text-center text-slate-500 mb-12 max-w-2xl mx-auto">
+        Every page shares one live persistent store, so recording a sale automatically updates inventory stock, KPI totals, charts, and downloadable reports.
+      </p>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-7">
+        <article id="sales" class="feature-card bg-slate-50 border border-slate-200 p-6 rounded-2xl">
+          <div class="w-11 h-11 rounded-xl bg-blue-100 text-blue-600 grid place-items-center text-xl mb-4">🧾</div>
+          <h3 class="text-xl font-bold mb-2 text-slate-900">Sales Entry</h3>
+          <p class="text-slate-600 mb-4 text-sm leading-relaxed">
+            Quick product selection, unit pricing, discount, and tax fields with live subtotal, grand total, and profit auto-calculation plus instant stock deduction.
+          </p>
+          <a href="sales-entry.html" class="text-sm font-semibold text-blue-600 hover:underline">Go to Sales Entry →</a>
+        </article>
+
+        <article id="export" class="feature-card bg-slate-50 border border-slate-200 p-6 rounded-2xl">
+          <div class="w-11 h-11 rounded-xl bg-emerald-100 text-emerald-600 grid place-items-center text-xl mb-4">📑</div>
+          <h3 class="text-xl font-bold mb-2 text-slate-900">Export Reports</h3>
+          <p class="text-slate-600 mb-4 text-sm leading-relaxed">
+            Filter sales by date range, review revenue and profit breakdowns, print summaries, or download Excel-compatible CSV files with missing-data validation.
+          </p>
+          <a href="reports.html" class="text-sm font-semibold text-emerald-600 hover:underline">Open Reports →</a>
+        </article>
+
+        <article id="dashboard" class="feature-card bg-slate-50 border border-slate-200 p-6 rounded-2xl">
+          <div class="w-11 h-11 rounded-xl bg-violet-100 text-violet-600 grid place-items-center text-xl mb-4">📊</div>
+          <h3 class="text-xl font-bold mb-2 text-slate-900">Analytics Dashboard</h3>
+          <p class="text-slate-600 mb-4 text-sm leading-relaxed">
+            Track total revenue, inventory valuation, daily profit, low-stock alerts, and 6-month sales &amp; profit trends with interactive Chart.js graphs.
+          </p>
+          <a href="dashboard.html" class="text-sm font-semibold text-violet-600 hover:underline">View Dashboard →</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-slate-900 text-slate-300 text-center py-7 px-4">
+    <p class="text-sm">&copy; 2026 LedgerLive. Built with HTML5, CSS3, Vanilla JS &amp; Chart.js.</p>
+  </footer>
+
+  <script>
+    const menuBtn = document.getElementById('menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    menuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+  </script>
+</body>
+</html>

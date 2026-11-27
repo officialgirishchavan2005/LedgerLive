@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LedgerLive | Settings</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <button id="sidebarToggle" class="sidebar-toggle" type="button" aria-label="Toggle Navigation">☰</button>
+
+  <div class="app-wrapper">
+    <aside id="sidebar" class="sidebar"></aside>
+
+    <main class="main-content">
+      <header class="page-header">
+        <div>
+          <h1>Settings</h1>
+          <p class="page-subtitle">Configure business defaults, sign-in credentials, and workspace backup data</p>
+        </div>
+      </header>
+
+      <div class="grid-2">
+        <section class="panel">
+          <div class="panel-header">
+            <h2 class="panel-title">Business &amp; Tax Preferences</h2>
+          </div>
+          <form id="settingsForm" style="display: grid; gap: 0.9rem;">
+            <div class="form-group">
+              <label for="setBusinessName">Business / Store Name</label>
+              <input type="text" id="setBusinessName" required />
+            </div>
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="setCurrency">Currency Symbol</label>
+                <select id="setCurrency">
+                  <option value="₹">₹ (INR)</option>
+                  <option value="$">$ (USD)</option>
+                  <option value="€">€ (EUR)</option>
+                  <option value="£">£ (GBP)</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="setDefaultTax">Default Tax (%)</label>
+                <input type="number" id="setDefaultTax" min="0" max="100" step="0.1" required />
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="setLowStock">Low Stock Alert Threshold (Units)</label>
+              <input type="number" id="setLowStock" min="1" required />
+            </div>
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="setUsername">Login Username</label>
+                <input type="text" id="setUsername" required />
+              </div>
+              <div class="form-group">
+                <label for="setPassword">Login Password</label>
+                <input type="password" id="setPassword" required />
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary">Save Settings</button>
+          </form>
+        </section>
+
+        <section class="panel">
+          <div class="panel-header">
+            <h2 class="panel-title">Data Backup &amp; Workspace Reset</h2>
+          </div>
+          <div style="display: grid; gap: 0.9rem;">
+            <p class="page-subtitle">
+              All LedgerLive products, sales transactions, and settings are stored locally in your browser via <code>localStorage</code>.
+            </p>
+            <button type="button" id="backupJsonBtn" class="btn btn-secondary">Export JSON Backup</button>
+
+            <div class="form-group">
+              <label for="restoreJsonInput">Restore From JSON Backup</label>
+              <input type="file" id="restoreJsonInput" accept="application/json,.json" />
+            </div>
+
+            <hr style="border: none; border-top: 1px solid var(--border); margin: 0.4rem 0;" />
+
+            <button type="button" id="resetDemoBtn" class="btn btn-secondary">Reset to Demo Sample Data</button>
+            <button type="button" id="clearDataBtn" class="btn btn-danger">Clear All Products &amp; Sales</button>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/store.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/settings.js"></script>
+</body>
+</html>

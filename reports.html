@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LedgerLive | Reports &amp; Exports</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <button id="sidebarToggle" class="sidebar-toggle" type="button" aria-label="Toggle Navigation">☰</button>
+
+  <div class="app-wrapper">
+    <aside id="sidebar" class="sidebar"></aside>
+
+    <main class="main-content">
+      <header class="page-header no-print">
+        <div>
+          <h1>Reports &amp; Exports</h1>
+          <p class="page-subtitle">Filter sales by date range, inspect profit margins, print statements, or download Excel/CSV</p>
+        </div>
+        <div class="header-actions">
+          <button type="button" id="printReportBtn" class="btn btn-secondary">Print Report</button>
+          <button type="button" id="exportCsvBtn" class="btn btn-success">Download CSV</button>
+        </div>
+      </header>
+
+      <!-- Filter Bar -->
+      <section class="panel no-print">
+        <form id="reportFilterForm" class="form-grid">
+          <div class="form-group">
+            <label for="filterStart">Start Date</label>
+            <input type="date" id="filterStart" />
+          </div>
+          <div class="form-group">
+            <label for="filterEnd">End Date</label>
+            <input type="date" id="filterEnd" />
+          </div>
+          <div class="form-group">
+            <label for="filterPayment">Payment Method</label>
+            <select id="filterPayment">
+              <option value="all">All Methods</option>
+              <option value="UPI">UPI</option>
+              <option value="Cash">Cash</option>
+              <option value="Card">Card</option>
+              <option value="Bank Transfer">Bank Transfer</option>
+            </select>
+          </div>
+          <div style="display: flex; gap: 0.5rem;">
+            <button type="submit" class="btn btn-primary">Apply Filters</button>
+            <button type="button" id="resetFilterBtn" class="btn btn-secondary">Reset</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Report KPI Summary -->
+      <section class="kpi-grid">
+        <article class="kpi-card">
+          <div class="kpi-label">Filtered Orders</div>
+          <div class="kpi-value" id="repOrders">0</div>
+        </article>
+        <article class="kpi-card">
+          <div class="kpi-label">Gross Revenue</div>
+          <div class="kpi-value" id="repRevenue">₹0</div>
+        </article>
+        <article class="kpi-card">
+          <div class="kpi-label">Tax Collected</div>
+          <div class="kpi-value" id="repTax">₹0</div>
+        </article>
+        <article class="kpi-card">
+          <div class="kpi-label">Net Profit</div>
+          <div class="kpi-value" id="repProfit">₹0</div>
+        </article>
+      </section>
+
+      <!-- Report Table -->
+      <section class="panel">
+        <div class="panel-header">
+          <h2 class="panel-title">Transaction Ledger</h2>
+          <span id="reportRangeLabel" class="badge badge-info">All Dates</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Sale ID</th>
+                <th>Date</th>
+                <th>Customer</th>
+                <th>Product</th>
+                <th>Qty</th>
+                <th>Subtotal</th>
+                <th>Discount</th>
+                <th>Tax</th>
+                <th>Total</th>
+                <th>Profit</th>
+                <th>Payment</th>
+              </tr>
+            </thead>
+            <tbody id="reportTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="js/store.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/reports.js"></script>
+</body>
+</html>

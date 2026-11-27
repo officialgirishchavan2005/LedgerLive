@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LedgerLive | Dashboard</title>
+  <link rel="stylesheet" href="css/styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <button id="sidebarToggle" class="sidebar-toggle" type="button" aria-label="Toggle Navigation">☰</button>
+
+  <div class="app-wrapper">
+    <aside id="sidebar" class="sidebar"></aside>
+
+    <main class="main-content">
+      <header class="page-header">
+        <div>
+          <h1>Dashboard</h1>
+          <p class="page-subtitle">Live overview of sales, inventory valuation, profit, and stock health</p>
+        </div>
+        <div class="header-actions">
+          <a href="sales-entry.html" class="btn btn-primary">+ Record Sale</a>
+          <a href="inventory.html" class="btn btn-secondary">Manage Inventory</a>
+        </div>
+      </header>
+
+      <!-- KPI Cards -->
+      <section class="kpi-grid" aria-label="Key Performance Indicators">
+        <article class="kpi-card">
+          <div class="kpi-label">Total Sales</div>
+          <div class="kpi-value" id="kpiTotalSales">₹0</div>
+          <div class="kpi-meta" id="kpiSalesMeta">0 orders recorded</div>
+        </article>
+        <article class="kpi-card">
+          <div class="kpi-label">Inventory Value</div>
+          <div class="kpi-value" id="kpiInventoryValue">₹0</div>
+          <div class="kpi-meta" id="kpiInventoryMeta">0 units across 0 items</div>
+        </article>
+        <article class="kpi-card">
+          <div class="kpi-label">Profit Today</div>
+          <div class="kpi-value" id="kpiProfitToday">₹0</div>
+          <div class="kpi-meta" id="kpiTotalProfitMeta">All-time profit: ₹0</div>
+        </article>
+        <article class="kpi-card">
+          <div class="kpi-label">Low Stock Alerts</div>
+          <div class="kpi-value" id="kpiLowStock">0</div>
+          <div class="kpi-meta" id="kpiLowStockMeta">Threshold: 10 units</div>
+        </article>
+      </section>
+
+      <!-- Monthly Chart + Quick Export -->
+      <div class="grid-2">
+        <section class="panel">
+          <div class="panel-header">
+            <h2 class="panel-title">6-Month Sales &amp; Profit Overview</h2>
+            <select id="chartTypeSelect" aria-label="Chart Type" style="width: auto;">
+              <option value="bar">Bar Chart</option>
+              <option value="line">Line Chart</option>
+            </select>
+          </div>
+          <div class="chart-container">
+            <canvas id="salesChart"></canvas>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-header">
+            <h2 class="panel-title">Export Daily Report (Excel / CSV)</h2>
+          </div>
+          <form id="exportForm" class="form-grid" style="grid-template-columns: 1fr;">
+            <div class="form-group">
+              <label for="startDate">Start Date</label>
+              <input type="date" id="startDate" />
+            </div>
+            <div class="form-group">
+              <label for="endDate">End Date</label>
+              <input type="date" id="endDate" />
+            </div>
+            <div style="display: flex; gap: 0.6rem; flex-wrap: wrap; margin-top: 0.4rem;">
+              <button type="submit" class="btn btn-success">Download CSV Report</button>
+              <a href="reports.html" class="btn btn-secondary">Open Full Reports</a>
+            </div>
+          </form>
+          <p class="page-subtitle" style="margin-top: 1rem;">
+            Exports UTF-8 CSV formatted for Microsoft Excel and Google Sheets. Leave dates blank to export all recorded sales.
+          </p>
+        </section>
+      </div>
+
+      <!-- Quick Add Product & Inventory Snapshot -->
+      <section class="panel">
+        <div class="panel-header">
+          <h2 class="panel-title">Quick Add Product</h2>
+          <a href="inventory.html" class="btn btn-secondary btn-sm">View Full Inventory →</a>
+        </div>
+        <form id="quickProductForm" class="form-grid" style="margin-bottom: 1.5rem;">
+          <div class="form-group">
+            <label for="productName">Product Name</label>
+            <input type="text" id="productName" placeholder="e.g. Receipt Printer" required />
+          </div>
+          <div class="form-group">
+            <label for="productCategory">Category</label>
+            <input type="text" id="productCategory" placeholder="e.g. Hardware" required />
+          </div>
+          <div class="form-group">
+            <label for="productQuantity">Quantity</label>
+            <input type="number" id="productQuantity" min="0" placeholder="e.g. 25" required />
+          </div>
+          <div class="form-group">
+            <label for="productPrice">Selling Price</label>
+            <input type="number" id="productPrice" min="0.01" step="0.01" placeholder="e.g. 1999" required />
+          </div>
+          <div>
+            <button type="submit" class="btn btn-primary" style="width: 100%;">Add Product</button>
+          </div>
+        </form>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>SKU</th>
+                <th>Product</th>
+                <th>Category</th>
+                <th>In Stock</th>
+                <th>Price</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="dashboardProductTable"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Recent Sales -->
+      <section class="panel">
+        <div class="panel-header">
+          <h2 class="panel-title">Recent Sales</h2>
+          <a href="sales-entry.html" class="btn btn-secondary btn-sm">New Sale →</a>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Customer</th>
+                <th>Product</th>
+                <th>Qty</th>
+                <th>Total</th>
+                <th>Profit</th>
+                <th>Payment</th>
+              </tr>
+            </thead>
+            <tbody id="recentSalesTable"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="js/store.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>
